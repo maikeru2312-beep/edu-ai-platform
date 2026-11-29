@@ -559,6 +559,15 @@ const sources = {
 } satisfies Record<string, ArticleReference>;
 
 export const ARTICLE_REFERENCES: Record<string, ArticleReference[]> = {
+  "lesson-html-network-storage-check": [
+    {"title": "ChatGPT Work local security", "publisher": "OpenAI", "publishedOrUpdatedAt": "未確認", "url": "https://learn.chatgpt.com/docs/enterprise/chatgpt-work-local-security", "checkedAt": "2026-10-25", "supports": "ローカル実行が通信なしを意味しない点。"},
+    {"title": "学校現場における生成AIの利用について", "publisher": "文部科学省", "publishedOrUpdatedAt": "未確認", "url": "https://www.mext.go.jp/zyoukatsu/ai/", "checkedAt": "2026-10-25", "supports": "学校・設置者の取扱いを確認する背景資料。"},
+    {"title": "script", "publisher": "MDN", "publishedOrUpdatedAt": "未確認", "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script", "checkedAt": "2026-10-25", "supports": "外部スクリプトの指定箇所。"},
+    {"title": "Security", "publisher": "Anthropic", "publishedOrUpdatedAt": "未確認", "url": "https://code.claude.com/docs/en/security", "checkedAt": "2026-10-25", "supports": "Claude Codeを使う側が確認すべき事項。"},
+    {"title": "Inspect network activity", "publisher": "Chrome for Developers", "publishedOrUpdatedAt": "未確認", "url": "https://developer.chrome.com/docs/devtools/network/", "checkedAt": "2026-10-25", "supports": "開発者ツールの通信ログ。"},
+    {"title": "Window: localStorage property", "publisher": "MDN", "publishedOrUpdatedAt": "未確認", "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage", "checkedAt": "2026-10-25", "supports": "ブラウザー内の保存と再表示の仕組み。"},
+    {"title": "Application panel overview", "publisher": "Chrome for Developers", "publishedOrUpdatedAt": "未確認", "url": "https://developer.chrome.com/docs/devtools/application", "checkedAt": "2026-10-25", "supports": "ブラウザー側の保存領域の確認。"},
+  ],
   'ai-teaching-tool-handover-note': [
   {
     "title": "文部科学省 学校現場における生成AIの利用について",
