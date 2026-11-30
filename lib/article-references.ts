@@ -559,6 +559,10 @@ const sources = {
 } satisfies Record<string, ArticleReference>;
 
 export const ARTICLE_REFERENCES: Record<string, ArticleReference[]> = {
+  "lesson-html-a4-print-check": [
+    {"title": "CSS Paged Media Module Level 3 §7.1", "publisher": "W3C", "publishedOrUpdatedAt": "2023-09-14", "url": "https://www.w3.org/TR/2023/WD-css-page-3-20230914/#page-size-prop", "checkedAt": "2026-12-01", "supports": "印刷用ページのサイズ指定。作業草案。"},
+    {"title": "Rendering tab overview", "publisher": "Chrome for Developers", "publishedOrUpdatedAt": "日付未記載", "url": "https://developer.chrome.com/docs/devtools/rendering", "checkedAt": "2026-12-01", "supports": "印刷用CSSの表示を切り替えて点検する方法。"},
+  ],
   "lesson-html-network-storage-check": [
     {"title": "ChatGPT Work local security", "publisher": "OpenAI", "publishedOrUpdatedAt": "未確認", "url": "https://learn.chatgpt.com/docs/enterprise/chatgpt-work-local-security", "checkedAt": "2026-10-25", "supports": "ローカル実行が通信なしを意味しない点。"},
     {"title": "学校現場における生成AIの利用について", "publisher": "文部科学省", "publishedOrUpdatedAt": "未確認", "url": "https://www.mext.go.jp/zyoukatsu/ai/", "checkedAt": "2026-10-25", "supports": "学校・設置者の取扱いを確認する背景資料。"},
