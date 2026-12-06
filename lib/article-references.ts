@@ -559,6 +559,10 @@ const sources = {
 } satisfies Record<string, ArticleReference>;
 
 export const ARTICLE_REFERENCES: Record<string, ArticleReference[]> = {
+  'lesson-html-keyboard-check': [
+    {"title": "WCAG 2.2: Understanding 2.1.1 Keyboard", "publisher": "W3C", "publishedOrUpdatedAt": "個別ページに日付記載なし", "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html", "checkedAt": "2026-12-07", "supports": "キーボード操作の代替と、軌跡そのものが必要な入力の区別。"},
+    {"title": "WCAG 2.2: Understanding 2.1.2 No Keyboard Trap", "publisher": "W3C", "publishedOrUpdatedAt": "個別ページに日付記載なし", "url": "https://www.w3.org/WAI/WCAG22/Understanding/no-keyboard-trap.html", "checkedAt": "2026-12-07", "supports": "キーボードで進入した部品から同じ入力手段で移動できること。"},
+  ],
   "lesson-html-a4-print-check": [
     {"title": "CSS Paged Media Module Level 3 §7.1", "publisher": "W3C", "publishedOrUpdatedAt": "2023-09-14", "url": "https://www.w3.org/TR/2023/WD-css-page-3-20230914/#page-size-prop", "checkedAt": "2026-12-01", "supports": "印刷用ページのサイズ指定。作業草案。"},
     {"title": "Rendering tab overview", "publisher": "Chrome for Developers", "publishedOrUpdatedAt": "日付未記載", "url": "https://developer.chrome.com/docs/devtools/rendering", "checkedAt": "2026-12-01", "supports": "印刷用CSSの表示を切り替えて点検する方法。"},
