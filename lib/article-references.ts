@@ -559,6 +559,10 @@ const sources = {
 } satisfies Record<string, ArticleReference>;
 
 export const ARTICLE_REFERENCES: Record<string, ArticleReference[]> = {
+  "lesson-html-zoom-reflow-check": [
+    {"title": "WCAG 2.2: Understanding 1.4.4 Resize Text", "publisher": "W3C", "publishedOrUpdatedAt": "個別ページに日付記載なし", "url": "https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html", "checkedAt": "2026-12-09", "supports": "200％拡大時に内容と機能を維持する基準。"},
+    {"title": "WCAG 2.2: Understanding 1.4.10 Reflow", "publisher": "W3C", "publishedOrUpdatedAt": "個別ページに日付記載なし", "url": "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html", "checkedAt": "2026-12-09", "supports": "幅320 CSSピクセル相当のリフローと二次元配置の例外。"},
+  ],
   'lesson-html-keyboard-check': [
     {"title": "WCAG 2.2: Understanding 2.1.1 Keyboard", "publisher": "W3C", "publishedOrUpdatedAt": "個別ページに日付記載なし", "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html", "checkedAt": "2026-12-07", "supports": "キーボード操作の代替と、軌跡そのものが必要な入力の区別。"},
     {"title": "WCAG 2.2: Understanding 2.1.2 No Keyboard Trap", "publisher": "W3C", "publishedOrUpdatedAt": "個別ページに日付記載なし", "url": "https://www.w3.org/WAI/WCAG22/Understanding/no-keyboard-trap.html", "checkedAt": "2026-12-07", "supports": "キーボードで進入した部品から同じ入力手段で移動できること。"},
