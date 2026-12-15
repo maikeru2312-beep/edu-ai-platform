@@ -118,6 +118,16 @@ export default async function ArticleDetailPage({
         <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 leading-tight mb-4">
           {article.title}
         </h1>
+        {article.slug === "individual-plan-three-viewpoint-evaluation" && (
+          <section className="mb-5 rounded-xl border-2 border-teal-700 bg-teal-50 p-3 sm:p-5" aria-labelledby="three-viewpoint-quick-title">
+          <p className="text-sm font-semibold text-teal-900">先に結論</p>
+          <h2 className="mt-1 text-base font-bold leading-snug text-gray-900 sm:text-lg" id="three-viewpoint-quick-title">三観点で捉えることと、評価欄を三つに分けることは別です。</h2>
+          <p className="mt-2 text-sm leading-relaxed text-gray-700">個別の指導計画の三欄は、国が全国一律に定めたものではありません。所属校・設置者の様式を確認してください。</p>
+          <div className="mt-3 flex flex-wrap gap-2"><a className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-teal-700 bg-white px-3 py-2 text-sm font-semibold text-teal-900 hover:bg-teal-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-800" href="#%E6%9E%B6%E7%A9%BA%E4%BE%8B%EF%BC%9A%E5%90%8C%E3%81%98%E7%9B%AE%E6%A8%99%E3%82%92%E3%80%81%E6%AC%84%E3%81%AE%E5%BD%A22%E9%80%9A%E3%82%8A%E3%81%A7%E6%9B%B8%E3%81%84%E3%81%A6%E3%81%BF%E3%82%8B">2通りの記入例を比べる <span aria-hidden="true">↓</span></a><a className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-teal-700 bg-white px-3 py-2 text-sm font-semibold text-teal-900 hover:bg-teal-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-800" href="#%E5%85%88%E3%81%AB%E7%AD%94%E3%81%88%EF%BC%9A%E3%80%8C%E4%B8%89%E8%A6%B3%E7%82%B9%E3%81%A7%E8%A9%95%E4%BE%A1%E3%81%99%E3%82%8B%E3%80%8D%E3%81%A8%E3%80%8C%E8%A9%95%E4%BE%A1%E6%AC%84%E3%82%92%E4%B8%89%E8%A6%B3%E7%82%B9%E3%81%AB%E5%88%86%E3%81%91%E3%82%8B%E3%80%8D%E3%81%AF%E5%88%A5%E3%81%AE%E5%95%8F%E3%81%84">評価欄を三つに分ける必要があるか <span aria-hidden="true">↓</span></a></div>
+          <figure className="mt-3 rounded-lg bg-white p-3"><figcaption className="text-sm font-semibold text-gray-900">評価文を、見取った事実で書く <small className="ml-2 text-gray-600">架空例｜小学部・国語</small></figcaption>
+          <div className="mt-2 space-y-2 text-sm text-gray-900"><div className="rounded-md border border-gray-200 p-2"><strong>書き換え前</strong><p>意欲的に取り組んだ。</p></div><div className="rounded-md border border-gray-200 p-2"><strong>書き換え後</strong><p>すぐに選べないとき、絵本のページを見返してから、絵カードを一枚指さした。</p></div></div>
+          <p className="mt-2 text-sm leading-relaxed text-gray-700">一場面を具体的に書く例です。この一文だけで三観点すべてを判定するものではありません。</p></figure></section>
+        )}
         <p className="text-gray-600 text-lg mb-4 leading-relaxed">{article.description}</p>
         <div className="flex flex-wrap items-center gap-4 text-sm text-gray-600">
           <time>公開: {article.publishedAt}</time>
@@ -133,16 +143,6 @@ export default async function ArticleDetailPage({
       </header>
 
       {/* 長い記事の目次。見出し id は本文と /resources で共有する headingId() 由来 */}
-      {article.slug === "individual-plan-three-viewpoint-evaluation" && (
-        <section className="mb-5 rounded-xl border-2 border-teal-700 bg-teal-50 p-3 sm:p-5" aria-labelledby="three-viewpoint-quick-title">
-        <p className="text-sm font-semibold text-teal-900">先に結論</p>
-        <h2 className="mt-1 text-base font-bold leading-snug text-gray-900 sm:text-lg" id="three-viewpoint-quick-title">三観点で捉えることと、評価欄を三つに分けることは別です。</h2>
-        <p className="mt-2 text-sm leading-relaxed text-gray-700">個別の指導計画の三欄は、国が全国一律に定めたものではありません。所属校・設置者の様式を確認してください。</p>
-        <div className="mt-3 flex flex-wrap gap-2"><a className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-teal-700 bg-white px-3 py-2 text-sm font-semibold text-teal-900 hover:bg-teal-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-800" href="#%E6%9E%B6%E7%A9%BA%E4%BE%8B%EF%BC%9A%E5%90%8C%E3%81%98%E7%9B%AE%E6%A8%99%E3%82%92%E3%80%81%E6%AC%84%E3%81%AE%E5%BD%A22%E9%80%9A%E3%82%8A%E3%81%A7%E6%9B%B8%E3%81%84%E3%81%A6%E3%81%BF%E3%82%8B">2通りの記入例を比べる <span aria-hidden="true">↓</span></a><a className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-teal-700 bg-white px-3 py-2 text-sm font-semibold text-teal-900 hover:bg-teal-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-800" href="#%E5%85%88%E3%81%AB%E7%AD%94%E3%81%88%EF%BC%9A%E3%80%8C%E4%B8%89%E8%A6%B3%E7%82%B9%E3%81%A7%E8%A9%95%E4%BE%A1%E3%81%99%E3%82%8B%E3%80%8D%E3%81%A8%E3%80%8C%E8%A9%95%E4%BE%A1%E6%AC%84%E3%82%92%E4%B8%89%E8%A6%B3%E7%82%B9%E3%81%AB%E5%88%86%E3%81%91%E3%82%8B%E3%80%8D%E3%81%AF%E5%88%A5%E3%81%AE%E5%95%8F%E3%81%84">評価欄を三つに分ける必要があるか <span aria-hidden="true">↓</span></a></div>
-        <figure className="mt-3 rounded-lg bg-white p-3"><figcaption className="text-sm font-semibold text-gray-900">評価文を、見取った事実で書く <small className="ml-2 text-gray-600">架空例｜小学部・国語</small></figcaption>
-        <div className="mt-2 space-y-2 text-sm text-gray-900"><div className="rounded-md border border-gray-200 p-2"><strong>書き換え前</strong><p>意欲的に取り組んだ。</p></div><div className="rounded-md border border-gray-200 p-2"><strong>書き換え後</strong><p>すぐに選べないとき、絵本のページを見返してから、絵カードを一枚指さした。</p></div></div>
-        <p className="mt-2 text-sm leading-relaxed text-gray-700">一場面を具体的に書く例です。この一文だけで三観点すべてを判定するものではありません。</p></figure></section>
-      )}
       <ArticleToc entries={extractToc(article.contentHtml)} />
 
       {article.slug === 'ai-teaching-tool-handover-note' ? (
