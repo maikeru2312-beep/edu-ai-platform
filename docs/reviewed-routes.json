@@ -1,0 +1,114 @@
+{
+  "source": "edfa664d2820c3694b14df1a8cb7b6d9ca14ff7e",
+  "reviewed": {
+    "AI校務改善": [
+      "ai-class-newsletter-prompt",
+      "ai-education-information-source-check",
+      "ai-koomu-kaizen-nyumon",
+      "ai-teaching-tool-handover-note",
+      "chatgpt-tsuchihyo-shoken",
+      "codex-claude-code-material-change-check",
+      "codex-claude-code-teacher-small-tools"
+    ],
+    "ICT活用": [
+      "digital-textbook-introduction-school-changes",
+      "giga-device-lesson-use-guide",
+      "google-forms-school-use-guide"
+    ],
+    "特別支援教育": [
+      "individual-education-plan-writing-guide",
+      "individual-plan-goal-specificity-evaluation",
+      "individual-plan-three-viewpoint-evaluation",
+      "reasonable-accommodation-school-record",
+      "special-needs-ict-reasonable-accommodation",
+      "special-needs-parent-collaboration",
+      "special-needs-voice-kana-input-trial"
+    ],
+    "教材・支援ツール": [
+      "education-ai-service-checklist-before-use",
+      "free-ict-tools-safety-checklist",
+      "lesson-html-a4-print-check",
+      "lesson-html-keyboard-check",
+      "lesson-html-network-storage-check",
+      "lesson-html-zoom-reflow-check",
+      "lesson-video-caption-mute-check"
+    ]
+  },
+  "excluded": [
+    "ai-lesson-preparation-prompt",
+    "chatgpt-teacher-beginner-guide",
+    "education-grant-search-guide",
+    "generative-ai-guideline-v2-school-reading",
+    "generative-ai-school-training-guide",
+    "giga-school-device-troubleshooting",
+    "ict-teaching-tools-selection-guide",
+    "information-morals-education-themes",
+    "joseikin-guide-2025",
+    "kyoiku-dx-kiso",
+    "microsoft-copilot-teacher-guide",
+    "school-generative-ai-privacy-security",
+    "school-training-ict-ai-guide",
+    "special-needs-behavior-record-guide",
+    "special-needs-ict-support-tools-checklist",
+    "special-needs-visual-schedule-support",
+    "tablet-ict-jugyo-giga",
+    "tokubetsu-shien-ict"
+  ],
+  "additionalReviews": [
+    "publication-dx-six"
+  ],
+  "comparisonUpdate": {
+    "slug": "special-needs-ict-reasonable-accommodation",
+    "previous": "special-needs-ict-support-tools-checklist",
+    "current": "special-needs-voice-kana-input-trial",
+    "basis": "音声入力を評価時に利用できるかを判断する記事と、試行で本人が入力を確かめ直せるかを記録する記事では、判断の対象が異なる。"
+  },
+  "additionalSourceOnly": [
+    "lesson-html-a4-print-check",
+    "lesson-html-keyboard-check",
+    "lesson-html-network-storage-check",
+    "lesson-html-zoom-reflow-check",
+    "lesson-video-caption-mute-check",
+    "special-needs-voice-kana-input-trial"
+  ],
+  "evidence": {
+    "ai-class-newsletter-prompt": "b240eb5a5575f870a5b3ebe461e84d4501a60255b3491d9f4fc5695c0f3bc1bd",
+    "ai-education-information-source-check": "13e2ddd9885a93dd3267027205fc512053408b5662772db928e282c29a003e41",
+    "ai-koomu-kaizen-nyumon": "5381a3b2c5c625cc51cd6af781fa45d742269ad258d9daca73c7df156cd8a38c",
+    "ai-teaching-tool-handover-note": "bc7a1d2eb449bdaa31891f19ab3e87c294aa5577be993ee919b31a55e720d598",
+    "chatgpt-tsuchihyo-shoken": "1297d8391de7626ff06da117e2a7f83b4a37b2d4fe04135b5a9eaab95f116a0d",
+    "codex-claude-code-material-change-check": "46445e7c1f30372444b4e0b23930b00eb5e2d84ca7cdb3057b08c7c7a16a26d2",
+    "codex-claude-code-teacher-small-tools": "228e1d422a4fe5c25b8ba80664740ab9ef393744043b9471dbeb95cd39ac04b1",
+    "digital-textbook-introduction-school-changes": "5a92f22fdfa22965ceb3e171c66aad0ab97af2c5e7029c7c868594955aea65a9",
+    "education-ai-service-checklist-before-use": "24537ac0cd06240b455a88efed613ca9dcf2231e5e18a00ac91f2e5eb1903f03",
+    "free-ict-tools-safety-checklist": "62999eb0356b2dd248424af5e9603ca7702416c5dfeb278939633eef6d25b310",
+    "giga-device-lesson-use-guide": "93767d986bcfb81136a92162bfc9e0a7fdc2512c7cf8d5e3a00b8acbd3595a4d",
+    "google-forms-school-use-guide": "50729f973be2f980fe0e96c5b3f9f15055e4a1f16d8f2d353cfa638c5a977063",
+    "individual-education-plan-writing-guide": "62375678bfe1d8117a95f1e6852c59d6e036a28f5d534eac5a6c4fecc8770aab",
+    "individual-plan-goal-specificity-evaluation": "fc051fbdf4d5fb4c14d1e8416da52b571bb2b3bf8640a97c13399359a0b4e972",
+    "individual-plan-three-viewpoint-evaluation": "7d5a58b2e24da94a3c04f8b416d92dcd8e245f62a9d03908ccb0e3e63abe9abc",
+    "lesson-html-a4-print-check": "bcdbd3e479233c8e53b2b3ac541f1b59d86e779b2b9dc28589f38cf25b92c1b6",
+    "lesson-html-keyboard-check": "f176f07707e089e642da5900dbf417455e69befde19af7a18617e95500177d3e",
+    "lesson-html-network-storage-check": "efc445c61a9fc243c19d25c5879f93aa773ef6fd040ab1fa3cf76c9354eab2ee",
+    "lesson-html-zoom-reflow-check": "b63c8e359cb44bf03fe19dce42b78acb969803ddf8c0614209df7a0d9fa6c2dd",
+    "lesson-video-caption-mute-check": "31bf3830917a815850344c3f522add9652028f34df7049ed34db34b33d3098ed",
+    "reasonable-accommodation-school-record": "762514af40069d3f76ce08169236c63060c6f3c7479e0f04e3ce9b5116879335",
+    "special-needs-ict-reasonable-accommodation": "8d6b7c3170bc71d4bd2cb2c9a93c26354299e3f959da86d9b443f2b486e6298a",
+    "special-needs-parent-collaboration": "dfa0ee84d07daf94899038b490895136bf917bb71d1234155423ec200163df68",
+    "special-needs-voice-kana-input-trial": "8a8746284329d2a1af7a118a5f4afd257efcd7ea6965a932e7c2b53f077468eb"
+  },
+  "reviewFiles": {
+    "docs/adsense-sixth-review/01-canonical-value-registry.csv": "6c28fd4304aa56815d141829810409b20899cfd90825719e56a62b00424be224",
+    "docs/adsense-sixth-review/02-distinctness-matrix.csv": "72c359a35378c87a9fc26cd7546422e53b78e4929b76e2d51905229ad1ebc1a9",
+    "docs/publication-codex-claude-code/matrix.csv": "218b580080a7b3178e8b86e14df6fb45bb0edb54555ecdb4eebc57019e23456c",
+    "docs/publication-codex-claude-code/registry.csv": "7b78362eb789da96b00f44e87e3477c7e10d20ff4d897aa8b98d999290f7c254",
+    "docs/publication-dx-six/matrix.csv": "dca262608a84ccb96936ea183befc0012383e671887488c010df478d6f080575",
+    "docs/publication-dx-six/registry.csv": "c30049a7be53608972467a9c1b6412f8334cf9cb5a50de4e4185259f5cf51b56",
+    "docs/publication-handover-note/matrix.csv": "75e5a3a276a8533dc25f0967c9df487455eb78f522c22934bbe5392f4bfc5722",
+    "docs/publication-handover-note/registry.csv": "82fbe99d6ff5113c8ef4c9f305a090bf84804a0654959765e40e68f2cc26bd4e",
+    "docs/publication-material-change/matrix.csv": "456c93ab6abfbce7af026a378fc4dfb31538f56df7cede1205238430fe167267",
+    "docs/publication-material-change/registry.csv": "352cbe2eddc08ecbc90672b35b57172622c7dd78fe4cf1fe1793f9417fd283cf",
+    "docs/publication-source-check/matrix.csv": "9cf303ec36437db0c60a5de82a374ac0c00c8db02055c9e3ddbb5fba1547db0d",
+    "docs/publication-source-check/registry.csv": "29e74e5b53abbb4846c45be334361d60e5fb688c04455ccbee9015c98a874810"
+  }
+}

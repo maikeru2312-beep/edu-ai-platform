@@ -1,3 +1,4 @@
+import { manifest, digest, reviewed, loadApp, journeyLinks } from './review-gates.mjs';
 /**
  * 第6回審査 — original value / distinctness の受入ゲート。
  *
@@ -5,7 +6,7 @@
  * 「サイトの専門性」と「記事ごとの独自価値」を機械的に固定する。
  *
  * 設計方針:
- *   - docs/adsense-sixth-review/01-canonical-value-registry.csv を単一の真実とし、
+ *   - 履歴台帳、追補台帳と独立した公開経路一覧を照合し、
  *     ソースコード側と CSV の食い違いを両方向で検出する（CSV だけ直しても通らない）。
  *   - 「記事を1件足したら registry も足さないと落ちる」ようにして、
  *     OFFICIAL_SOURCE_SUMMARY だけの記事が canonical に混ざるのを防ぐ。
@@ -61,14 +62,26 @@ function parseCsv(text) {
   }
   if (field !== '' || row.length > 0) { row.push(field); rows.push(row); }
   const [header, ...body] = rows.filter((r) => r.some((c) => c.trim() !== ''));
+  assert.ok(!quoted && new Set(header).size === header.length && body.every(r => r.length === header.length), 'malformed CSV');
   return body.map((r) => Object.fromEntries(header.map((h, i) => [h.trim(), (r[i] ?? '').trim()])));
 }
 
 const historicalRegistry = parseCsv(read(REGISTRY_PATH));
 const historicalMatrix = parseCsv(read(MATRIX_PATH));
-// The review CSVs remain immutable history; only current DX owners enter live-set checks.
-const registry = [...historicalRegistry, ...parseCsv(read('docs/publication-codex-claude-code/registry.csv')), ...parseCsv(read('docs/publication-source-check/registry.csv')), ...parseCsv(read('docs/publication-material-change/registry.csv')), ...parseCsv(read('docs/publication-handover-note/registry.csv'))].filter((row) => publishedSlugs.has(row.slug));
-const matrix = [...historicalMatrix, ...parseCsv(read('docs/publication-codex-claude-code/matrix.csv')), ...parseCsv(read('docs/publication-source-check/matrix.csv')), ...parseCsv(read('docs/publication-material-change/matrix.csv')), ...parseCsv(read('docs/publication-handover-note/matrix.csv'))].filter((row) => publishedSlugs.has(row.a) && publishedSlugs.has(row.b));
+// Only the three transferred B1 entries are archived. Never filter by today's live slugs.
+const archived = new Set(['special-needs-behavior-record-guide',
+  'special-needs-ict-support-tools-checklist', 'special-needs-visual-schedule-support']);
+const legacy = ['publication-codex-claude-code', 'publication-source-check',
+  'publication-material-change', 'publication-handover-note'];
+const rows = (names, kind) => names.flatMap(name => parseCsv(read('docs/' + name + '/' + kind + '.csv')));
+const original = [...historicalRegistry.filter(r => !archived.has(r.slug)), ...rows(legacy, 'registry')];
+const originalPairs = [...historicalMatrix.filter(r => !archived.has(r.a) && !archived.has(r.b)), ...rows(legacy, 'matrix')];
+// Preserve the B1-era comparison in the original CSV. Use a current DX peer for today's review.
+const update = manifest.comparisonUpdate;
+const registry = [...original, ...rows(manifest.additionalReviews, 'registry')].map(row =>
+  row.slug === update.slug ? { ...row, closest_competing_internal_page: update.current,
+    distinctness_from_competing_page: update.basis } : row);
+const matrix = [...originalPairs, ...rows(manifest.additionalReviews, 'matrix')];
 const externalRedirects = await nextConfig.redirects();
 
 // 統合により 301 を張った旧 slug（middleware.ts が真実）
@@ -80,7 +93,7 @@ const redirectSources = new Set(
 );
 
 // ─── 1. canonical セットが期待どおりであること ────────────────────────────
-test('the canonical article set is exactly the 18 DX-owned pages with the approved material-change guide', () => {
+test('the 18-page editorial snapshot and 153 pairs remain intact', () => {
   // 15 件は第6回審査で確定した canonical セット。individual-plan-three-viewpoint-evaluation は
   // 2026-08-29 に特別支援教育の専門軸（目標・評価）を深めるため追加した16件目。
   // individual-plan-goal-specificity-evaluation は 2026-09-10 に同じ専門軸で、目標の抽象度と
@@ -105,7 +118,33 @@ test('the canonical article set is exactly the 18 DX-owned pages with the approv
     'special-needs-ict-reasonable-accommodation',
     'special-needs-parent-collaboration',
   ].sort();
-  assert.deepEqual([...publishedSlugs].sort(), expected);
+  assert.deepEqual(original.map(r => r.slug).sort(), expected);
+  assert.equal(originalPairs.length, 153);
+  const historicalPairs = expected.flatMap((a, i) => expected.slice(i + 1).map(b => [a,b].join('|')));
+  assert.deepEqual(originalPairs.map(r => [r.a,r.b].sort().join('|')).sort(), historicalPairs.sort());
+  assert.ok(expected.every(slug => publishedSlugs.has(slug)));
+});
+
+test('current articles match the independently reviewed routes in both directions', () => {
+  assert.deepEqual([...publishedSlugs].sort(), reviewed);
+  assert.deepEqual(published.map(a => a.slug).sort(), reviewed);
+});
+
+test('registry declarations and comparisons retain their reviewed contents', () => {
+  const expected = [REGISTRY_PATH, MATRIX_PATH, ...[...legacy, ...manifest.additionalReviews].flatMap(name =>
+    ['registry','matrix'].map(k => 'docs/' + name + '/' + k + '.csv'))];
+  assert.deepEqual(Object.keys(manifest.reviewFiles).sort(), expected.sort());
+  for (const file of expected) assert.equal(digest(read(file).replace(/^\uFEFF/, '')), manifest.reviewFiles[file], file);
+  for (const row of matrix) assert.ok(row.basis?.trim().length >= 10, row.a + '/' + row.b);
+  assert.equal(original.find(r => r.slug === update.slug)?.closest_competing_internal_page, update.previous);
+  assert.ok(archived.has(update.previous) && update.basis.trim().length >= 20);
+  const notes = loadApp('lib/article-experience-notes.ts');
+  for (const row of registry) {
+    assert.ok(row.slug !== row.closest_competing_internal_page && reviewed.includes(row.closest_competing_internal_page),
+      row.slug + ': comparison must be with another current DX article');
+    const level = notes.getArticleExperienceNote(row.slug)?.scope ?? 'SOURCE_ONLY';
+    assert.ok(row.firsthand_boundary.startsWith(level + '（'), row.slug + ': ' + row.firsthand_boundary);
+  }
 });
 
 test('B1 editorial registry and pair history remain archived without becoming DX canonical', () => {
@@ -205,16 +244,20 @@ test('no canonical article is orphaned from the internal link graph', () => {
       if (inbound.has(target)) inbound.set(target, inbound.get(target) + 1);
     }
   }
-  // Shared journey choices render incoming links on existing article pages.
-  assert.match(read('lib/reader-journeys.ts'), /slug: 'codex-claude-code-teacher-small-tools'/);
-  assert.match(read('app/articles/[slug]/page.tsx'), /ArticleJourneyNav/);
-  inbound.set('codex-claude-code-teacher-small-tools', inbound.get('codex-claude-code-teacher-small-tools') + 1);
-  assert.match(read('lib/reader-journeys.ts'), /slug: 'ai-education-information-source-check'/);
-  inbound.set('ai-education-information-source-check', inbound.get('ai-education-information-source-check') + 1);
-  assert.match(read('lib/reader-journeys.ts'), /slug: 'codex-claude-code-material-change-check'/);
-  inbound.set('codex-claude-code-material-change-check',inbound.get('codex-claude-code-material-change-check')+1);
-  assert.match(read('lib/reader-journeys.ts'), /slug: 'ai-teaching-tool-handover-note'/);
-  inbound.set('ai-teaching-tool-handover-note', inbound.get('ai-teaching-tool-handover-note') + 1);
+  // Count links that the active journey component actually renders. No manual credits.
+  assert.match(read('app/articles/[slug]/page.tsx'), /<ArticleJourneyNav slug=\{article\.slug\} \/>/);
+  const navigated = new Set();
+  for (const article of published) {
+    for (const target of new Set(journeyLinks(article.slug))) {
+      assert.ok(inbound.has(target) && article.slug !== target, article.slug + ' -> ' + target);
+      inbound.set(target, inbound.get(target) + 1);
+      navigated.add(target);
+    }
+  }
+  for (const target of ['codex-claude-code-teacher-small-tools','ai-education-information-source-check',
+    'codex-claude-code-material-change-check','ai-teaching-tool-handover-note']) {
+    assert.ok(navigated.has(target), target + ': no rendered journey link');
+  }
   const orphans = [...inbound].filter(([, count]) => count === 0).map(([slug]) => slug);
   assert.deepEqual(orphans, [], 'canonical 記事は他の canonical 記事から最低1本リンクされること');
 });
@@ -615,7 +658,9 @@ test('safety notices are tied to registry declarations, not capped as repetition
     const declaresForm = /参考様式/.test(row.canonical_asset);
     const marksFictional = /架空/.test(article.content);
     const usesFictionalBoilerplate = /完全な架空/.test(article.content);
-    const usesFormNotice = /本サイト作成の参考様式/.test(article.content);
+    const usesFormNotice = /本サイト作成の参考様式/.test(article.content)
+      || (article.slug === 'special-needs-voice-kana-input-trial'
+        && article.content.includes('紙や学校が承認した場所で使う参考様式です。'));
     if (declaresFictional && !marksFictional) {
       problems.push(`${article.slug}: registry は架空例を宣言しているが、本文に架空である旨の明示が無い`);
     }

@@ -1,3 +1,4 @@
+import { reviewed } from './review-gates.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -37,7 +38,7 @@ test('exact B1 old URLs redirect permanently and directly to Special', () => {
 
 test('the active DX catalog and article links do not rely on B1 redirects', () => {
   const published = articles.filter((item) => item.data.published !== false);
-  assert.equal(published.length, 18);
+  assert.deepEqual(published.map(a => a.slug).sort(), reviewed);
   for (const article of published) {
     for (const slug of slugs) {
       assert.doesNotMatch(article.content, new RegExp(`\\]\\(/articles/${slug}(?:[)#?])`), `${article.slug} links through redirect`);

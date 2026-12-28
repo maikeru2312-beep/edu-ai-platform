@@ -1,3 +1,4 @@
+import { verifyScope, verifySources, verifyRoutes, verifyArticlePages, loadApp, manifest } from './review-gates.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -86,15 +87,7 @@ test('published articles do not link to themselves', () => {
 });
 
 test('the review scope is deliberately reduced and focused', () => {
-  // 記事ファイルの総数（未公開の統合・退役分を含む）。2026-10-04 に未公開の下書きを1件追加。
-  assert.equal(articles.size, 36);
-  // 第6回審査で 21 → 15 へ絞った（統合5件・退役1件）。
-  // 2026-08-29 に三観点評価の記事（individual-plan-three-viewpoint-evaluation）を
-  // 特別支援教育の専門軸を深める新規 canonical として1件だけ追加し 16 とした。
-  // 2026-09-10 に目標設定の記事（individual-plan-goal-specificity-evaluation）を、同じ専門軸で
-  // 「目標の抽象度と評価可能性の両立」を扱う旗艦記事として1件だけ追加し 17 とした。
-  // それ以外の「記事を増やす方向の変更」は引き続きこの assert で検出する。
-  assert.equal(published.length, 18);
+  verifyScope(articles);
   const categories = new Set(published.map((article) => article.category));
   assert.equal(categories.has('助成金・補助金'), false);
   assert.equal(categories.has('研修・セミナー'), false);
@@ -106,40 +99,8 @@ test('the review scope is deliberately reduced and focused', () => {
   }
   // Owner承認（2026-10-10）：最多の同数を許容し、他カテゴリの単独超過は許容しない。
   const largest = Math.max(...byCategory.values());
-  // Owner承認（2026-10-17）：引継ぎメモ追加後のこの18稿だけ、AI7/特支6を許容。
-  // 恒久的な最多条件は維持し、別稿の追加・置換や件数増加には適用しない。
-  const approvedOct17Slugs = [
-    "ai-class-newsletter-prompt",
-    "ai-education-information-source-check",
-    "ai-koomu-kaizen-nyumon",
-    "ai-teaching-tool-handover-note",
-    "chatgpt-tsuchihyo-shoken",
-    "codex-claude-code-material-change-check",
-    "codex-claude-code-teacher-small-tools",
-    "digital-textbook-introduction-school-changes",
-    "education-ai-service-checklist-before-use",
-    "free-ict-tools-safety-checklist",
-    "giga-device-lesson-use-guide",
-    "google-forms-school-use-guide",
-    "individual-education-plan-writing-guide",
-    "individual-plan-goal-specificity-evaluation",
-    "individual-plan-three-viewpoint-evaluation",
-    "reasonable-accommodation-school-record",
-    "special-needs-ict-reasonable-accommodation",
-    "special-needs-parent-collaboration"
-  ];
-  const approvedOct17Exception =
-    JSON.stringify(published.map((article) => article.slug).sort()) ===
-      JSON.stringify(approvedOct17Slugs) &&
-    byCategory.size === 4 &&
-    byCategory.get('AI校務改善') === 7 &&
-    byCategory.get('特別支援教育') === 6 &&
-    byCategory.get('ICT活用') === 3 &&
-    byCategory.get('教材・支援ツール') === 2;
-  assert.ok(
-    byCategory.get('特別支援教育') === largest || approvedOct17Exception,
-    `特別支援教育が最多（同数またはOwner承認の2026-10-17限定例外）であること: ${JSON.stringify([...byCategory])}`,
-  );
+  // The Oct 17 exception concerned only the archived 18. No exception for current routes.
+  assert.equal(byCategory.get('特別支援教育'), largest, JSON.stringify([...byCategory]));
 });
 
 test('all MERGE articles have exact 301 targets and UNPUBLISH articles do not', () => {
@@ -245,10 +206,7 @@ test('every practical resource anchor resolves to a real heading (no broken anch
 });
 
 test('every published article has article-specific references', () => {
-  const references = read('lib/article-references.ts');
-  for (const article of published) {
-    assert.match(references, new RegExp(`'${article.slug}':`));
-  }
+  verifySources();
   assert.match(read('components/ArticleReferences.tsx'), /rel="noopener noreferrer"/);
   assert.match(read('components/ArticleReferences.tsx'), /最終確認/);
 });
@@ -289,7 +247,7 @@ test('operator experience notes match confirmed experience (C articles excluded)
   // 経ていないため SOURCE_ONLY とする（注記を付けるには Owner の確認が必要）。
   // individual-plan-goal-specificity-evaluation も一次資料の整理と完全な架空例で構成し、
   // 運営者の確認回答を経ていないため同様に SOURCE_ONLY とする。
-  const withoutNote = [
+  const legacyWithoutNote = [
     'ai-teaching-tool-handover-note',
     'codex-claude-code-material-change-check',
     'ai-education-information-source-check',
@@ -298,6 +256,9 @@ test('operator experience notes match confirmed experience (C articles excluded)
     'free-ict-tools-safety-checklist', 'google-forms-school-use-guide',
     'individual-plan-three-viewpoint-evaluation', 'individual-plan-goal-specificity-evaluation',
   ];
+  const withoutNote = [...legacyWithoutNote, ...manifest.additionalSourceOnly];
+  const notesApi = loadApp('lib/article-experience-notes.ts');
+  for (const slug of withoutNote) assert.equal(notesApi.getArticleExperienceNote(slug), null, slug);
   for (const slug of withNote) assert.match(notes, new RegExp(`'${slug}':`));
   for (const slug of withoutNote) assert.doesNotMatch(notes, new RegExp(`'${slug}':`));
   // 注記の集合は「公開記事のうち経験A/Bのもの」と過不足なく一致すること。
@@ -347,3 +308,6 @@ test('the material-change guide declares its fictional boundary and eight checks
   assert.doesNotMatch(article.content,/^# /m);
   assert.doesNotMatch(read('lib/article-experience-notes.ts'),/'codex-claude-code-material-change-check':/);
 });
+
+test('reviewed routes agree with actual parameters, sitemap and rendered article list', verifyRoutes);
+test('rendered article pages preserve evidence, canonical URLs and incoming links', verifyArticlePages);

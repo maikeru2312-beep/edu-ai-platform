@@ -49,7 +49,7 @@ updatedAt: "2026-08-22"
 | 実施期間 | いつから、いつまで | |
 | 見直し時期と方法 | いつ、何をもって確認するか | |
 
-相談日・相談者・本人および保護者の願い・その場で答えられなかった保留事項は、この様式ではなく面談の記録側に置いたほうが、後から探しやすくなります。面談側の様式は[特別支援教育の保護者面談：準備・その場の整理・校内確認・記録の手順](/articles/special-needs-parent-collaboration)の「面談1回分の記録シート」をご参照ください。
+相談日・相談者・本人および保護者の願い・その場で答えられなかった保留事項は、この様式ではなく面談の記録側に置いたほうが、後から探しやすくなります。面談側の様式は[特別支援教育の保護者面談｜準備・記録シート・校内確認の手順](/articles/special-needs-parent-collaboration)の「面談1回分の記録シート」をご参照ください。
 
 ### 書き換え表：避けたい書き方から、よい書き方へ
 
@@ -145,7 +145,7 @@ updatedAt: "2026-08-22"
 
 「できない」だけで終わった記録は、次年度に同じ相談を最初からやり直させます。代替案まで書いてあれば、その案が合わなかったという事実そのものが、次の検討の出発点になります。
 
-→ その場で即答できない要望を校内確認へつなぐ手順と言い方の例は[特別支援教育の保護者面談：準備・その場の整理・校内確認・記録の手順](/articles/special-needs-parent-collaboration)に、記録を共有する前の確認事項は[特別支援教育における行動記録の取り方：支援に生かす観察と記録の基本](https://special-support-navi.vercel.app/articles/special-needs-behavior-record-guide)の「共有前に確認すること」にまとめています。
+→ その場で即答できない要望を校内確認へつなぐ手順と言い方の例は[特別支援教育の保護者面談｜準備・記録シート・校内確認の手順](/articles/special-needs-parent-collaboration)に、記録を共有する前の確認事項は[特別支援教育における行動記録の取り方：支援に生かす観察と記録の基本](https://special-support-navi.vercel.app/articles/special-needs-behavior-record-guide)の「共有前に確認すること」にまとめています。
 
 ---
 
@@ -179,7 +179,7 @@ updatedAt: "2026-08-22"
 
 ## 記録を書いたあと、どこへつながるか
 
-- 相談から合意までの進め方と、答えられない要望の扱い：[特別支援教育の保護者面談：準備・その場の整理・校内確認・記録の手順](/articles/special-needs-parent-collaboration)
+- 相談から合意までの進め方と、答えられない要望の扱い：[特別支援教育の保護者面談｜準備・記録シート・校内確認の手順](/articles/special-needs-parent-collaboration)
 - 計画への位置づけと、個人情報・共有範囲の扱い：[個別の教育支援計画・個別の指導計画の書き方：学校現場で使える基本ガイド](/articles/individual-education-plan-writing-guide)
 - 支援ツールの分類・比較・試用と、続ける／調整する／やめるの判定：[特別支援教育の支援ツールを選ぶ手順：困りごとの観察から試用・見直しまで](https://special-support-navi.vercel.app/articles/special-needs-ict-support-tools-checklist)
 - ICTを配慮として使うときの切り分けと、評価場面の確認：[そのICT利用は合理的配慮か、教育課程上の指導か：仕分けから計画・評価場面までの筋道](/articles/special-needs-ict-reasonable-accommodation)
