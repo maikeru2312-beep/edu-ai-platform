@@ -174,6 +174,14 @@ export const READER_JOURNEYS: ReaderJourney[] = [
         primary: true,
       },
       {
+        slug: 'mext-generative-ai-who-uses-it',
+        label: '生成AIを誰が使うか',
+        short: '授業の生成AI',
+        when: '先生の授業準備から児童の利用に変えるとき',
+        decision: '子ども自身に考えてほしいことと利用条件を確かめ、誰が何を入力するか、AIを使わずに進めるかを決める。',
+        primary: true,
+      },
+      {
         slug: 'free-ict-tools-safety-checklist',
         label: '未導入サービスを確認する',
         short: '未導入サービス',

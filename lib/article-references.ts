@@ -559,6 +559,48 @@ const sources = {
 } satisfies Record<string, ArticleReference>;
 
 export const ARTICLE_REFERENCES: Record<string, ArticleReference[]> = {
+  'mext-generative-ai-who-uses-it': [
+    {
+      title: '生成AIの利用について（公表資料一覧）',
+      publisher: '文部科学省',
+      publishedOrUpdatedAt: '2024-12-26（Ver.2.0公表）',
+      url: 'https://www.mext.go.jp/a_menu/other/mext_02412.html',
+      checkedAt: '2026-12-28',
+      supports: '公表済みの版と公表日。',
+    },
+    {
+      title: '初等中等教育段階における生成AIの利活用に関するガイドライン（Ver.2.0）',
+      publisher: '文部科学省',
+      publishedOrUpdatedAt: '2024-12-26',
+      url: 'https://www.mext.go.jp/content/20241226-mxt_shuukyo02-000030823_001.pdf',
+      checkedAt: '2026-12-28',
+      supports: '4頁の位置付け、10〜12頁の共通事項、13〜16頁と24頁の校務・重要情報・個人情報、17〜20頁と25頁の学習利用・初めの感想・年齢・保護者への説明・評価。',
+    },
+    {
+      title: 'デジタル学習基盤特別委員会（第12回）配布資料',
+      publisher: '文部科学省',
+      publishedOrUpdatedAt: '2026-12-23（会議日）',
+      url: 'https://www.mext.go.jp/b_menu/shingi/chukyo/chukyo3/093/siryo/mext_00009.html',
+      checkedAt: '2026-12-28',
+      supports: '議題と資料1-2-1の位置付け。',
+    },
+    {
+      title: '資料1-2-1　初等中等教育段階における生成AIの利活用に関するガイドライン（改定素案）',
+      publisher: '文部科学省',
+      publishedOrUpdatedAt: '2026-12-23（会議日）',
+      url: 'https://www.mext.go.jp/content/20261223-mxt_shuukyo01-000054295_005.pdf',
+      checkedAt: '2026-12-28',
+      supports: '表紙のVer.2.1、改定素案の表記、日付の未確定を確認。現行の利用条件の根拠には使用しない。',
+    },
+    {
+      title: 'ChatGPT のデータ管理',
+      publisher: 'OpenAI',
+      publishedOrUpdatedAt: '更新日は相対表示',
+      url: 'https://help.openai.com/ja-jp/articles/7730893-data-controls-in-chatgpt',
+      checkedAt: '2026-12-28',
+      supports: '個人用ワークスペースの通常のチャットについて、モデルの改善をオフにしても履歴に残る例。学校の個別契約とは区別する。',
+    },
+  ],
   "lesson-video-caption-mute-check": [
     {"title": "WCAG 2.2: Understanding 1.2.2 Captions (Prerecorded)", "publisher": "W3C", "publishedOrUpdatedAt": "個別ページに日付記載なし", "url": "https://www.w3.org/WAI/WCAG22/Understanding/captions-prerecorded.html", "checkedAt": "2026-12-11", "supports": "発話と意味のある音を、録画と同期した字幕で伝える考え方。"},
   ],

@@ -72,6 +72,12 @@ export const PRACTICAL_RESOURCES: PracticalResource[] = [
     anchor: 'Googleフォーム配布前設計シート（本サイト作成の参考様式）',
   },
   {
+    slug: 'mext-generative-ai-who-uses-it',
+    asset: '授業準備・教室での提示・児童の直接利用の比較表',
+    useWhen: '先生が準備に使った生成AIを、授業で誰が使うか迷ったときに',
+    anchor: '同じ絵でも、誰が何をするかで確認点が変わります',
+  },
+  {
     slug: 'free-ict-tools-safety-checklist',
     asset: '外部ICTサービス利用前確認シート（Gate 1〜5＋HOLDの期限・代替手段の記入欄）',
     useWhen: '正式導入されていない無料サービスを授業で使ってよいか、どこで止めるかを判断するときに',

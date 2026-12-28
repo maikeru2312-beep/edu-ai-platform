@@ -13,7 +13,8 @@
     "ICT活用": [
       "digital-textbook-introduction-school-changes",
       "giga-device-lesson-use-guide",
-      "google-forms-school-use-guide"
+      "google-forms-school-use-guide",
+      "mext-generative-ai-who-uses-it"
     ],
     "特別支援教育": [
       "individual-education-plan-writing-guide",
@@ -55,7 +56,8 @@
     "tokubetsu-shien-ict"
   ],
   "additionalReviews": [
-    "publication-dx-six"
+    "publication-dx-six",
+    "publication-mext-guideline"
   ],
   "comparisonUpdate": {
     "slug": "special-needs-ict-reasonable-accommodation",
@@ -69,7 +71,8 @@
     "lesson-html-network-storage-check",
     "lesson-html-zoom-reflow-check",
     "lesson-video-caption-mute-check",
-    "special-needs-voice-kana-input-trial"
+    "special-needs-voice-kana-input-trial",
+    "mext-generative-ai-who-uses-it"
   ],
   "evidence": {
     "ai-class-newsletter-prompt": "b240eb5a5575f870a5b3ebe461e84d4501a60255b3491d9f4fc5695c0f3bc1bd",
@@ -95,7 +98,8 @@
     "reasonable-accommodation-school-record": "762514af40069d3f76ce08169236c63060c6f3c7479e0f04e3ce9b5116879335",
     "special-needs-ict-reasonable-accommodation": "8d6b7c3170bc71d4bd2cb2c9a93c26354299e3f959da86d9b443f2b486e6298a",
     "special-needs-parent-collaboration": "dfa0ee84d07daf94899038b490895136bf917bb71d1234155423ec200163df68",
-    "special-needs-voice-kana-input-trial": "8a8746284329d2a1af7a118a5f4afd257efcd7ea6965a932e7c2b53f077468eb"
+    "special-needs-voice-kana-input-trial": "8a8746284329d2a1af7a118a5f4afd257efcd7ea6965a932e7c2b53f077468eb",
+    "mext-generative-ai-who-uses-it": "f237435ff2b66aad771fb1973e4017fbecf44d16edbdfb3f859a6ff0ef00544f"
   },
   "reviewFiles": {
     "docs/adsense-sixth-review/01-canonical-value-registry.csv": "6c28fd4304aa56815d141829810409b20899cfd90825719e56a62b00424be224",
@@ -109,6 +113,8 @@
     "docs/publication-material-change/matrix.csv": "456c93ab6abfbce7af026a378fc4dfb31538f56df7cede1205238430fe167267",
     "docs/publication-material-change/registry.csv": "352cbe2eddc08ecbc90672b35b57172622c7dd78fe4cf1fe1793f9417fd283cf",
     "docs/publication-source-check/matrix.csv": "9cf303ec36437db0c60a5de82a374ac0c00c8db02055c9e3ddbb5fba1547db0d",
-    "docs/publication-source-check/registry.csv": "29e74e5b53abbb4846c45be334361d60e5fb688c04455ccbee9015c98a874810"
+    "docs/publication-source-check/registry.csv": "29e74e5b53abbb4846c45be334361d60e5fb688c04455ccbee9015c98a874810",
+    "docs/publication-mext-guideline/registry.csv": "b99242760e5c99ca7dcd93d6f8f2d0b0b54a4122ad462c304d1224e144c35111",
+    "docs/publication-mext-guideline/matrix.csv": "e9607f372ced573a9f2d74c420df812e1085f536f8fa60624988dcae0c8dcdba"
   }
 }
